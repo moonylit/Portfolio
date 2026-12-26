@@ -1262,5 +1262,14 @@ $('desk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 setTimeout(()=>setPower(true),calm?0:900);requestAnimationFrame(frame);
 }
 </script>
+<script>
+// anonymous visit stats (GoatCounter): country, where the visit came from, and what was opened. No cookies.
+// a link ending in ?from=linkedin shows up as "linkedin"
+{const from=(new URLSearchParams(location.search).get('from')||'').replace(/[^\w-]/g,'').slice(0,30).toLowerCase();
+window.goatcounter={no_onload:location.hostname!=='moonylit.github.io',path:'/',referrer:()=>from||document.referrer};
+const sent=path=>window.goatcounter.count?.({path,title:path,event:true});
+document.addEventListener('click',e=>{const a=e.target.closest('a,button');if(!a)return;if(a.hasAttribute('download'))sent('resume-download');else if(a.id?.startsWith('b-'))sent('project-'+a.id.slice(2));else if(a.id?.startsWith('i-'))sent('folder-'+a.id.slice(2));else if(a.href)sent('link-'+(a.protocol==='mailto:'?'email':a.hostname.replace('www.','')+a.pathname.replace(/\/$/,'')))},true)}
+</script>
+<script data-goatcounter="https://moonylit.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
