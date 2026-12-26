@@ -1259,6 +1259,12 @@ startLook();
 
 // clicks inside the computer
 $('desk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id.startsWith('i-'))ring('win',0);else if(b.closest('.w')&&/^(close|×)/i.test((b.getAttribute('aria-label')||b.textContent).trim()))ring('win',1)},true);
+
+// music is on from the start. A browser stays silent until the first click, tap or key, so it begins right there
+{let wait=true;const on=['pointerup','click','touchend','keydown'];
+const done=()=>{wait=false;for(const k of on)removeEventListener(k,begin,true)};
+const begin=e=>{if(!wait)return;if(e?.target?.closest?.('#bgm')){if(e.type==='click'||e.key==='Enter'||e.key===' ')done();return}try{music(true);au.a.resume().then(()=>wait&&playing&&au.a.state==='running'&&done(),()=>{})}catch{done()}};
+for(const k of on)addEventListener(k,begin,true);begin()}
 setTimeout(()=>setPower(true),calm?0:900);requestAnimationFrame(frame);
 }
 </script>
